@@ -35,6 +35,12 @@ Ping Sweep Script (You might have to do some guesswork on the subnet we want to 
 
     (for /L %a IN (1,1,254) DO ping /n 1 /w 1 172.16.2.%a) | find "Reply"
 
+(Powershell)
+
+```
+1..100 | % {"172.16.9.$($_): $(Test-Connection -count 1 -comp 172.16.9.$($_) -quiet)"}
+```
+
 #### Linux
 
 Info about interfaces
