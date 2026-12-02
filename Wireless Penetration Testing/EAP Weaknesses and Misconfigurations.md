@@ -27,3 +27,19 @@
 ### 6) Crack hashes
 
     hashcat -m 4800 md5.hashes /home/user/wordlists/wifi-passwords.txt
+
+## Enumerate accepted EAP Methods
+
+Tool: https://github.com/blackarrowsec/EAP_buster
+
+    sudo EAP_buster.sh TARGET_NETWORK_NAME 'DOMAIN\Administrator' wlan1
+
+## Downgrade to a cleartext method
+
+### 1) Monitor packets from a specific channel
+
+Check for a name in the Probes column with no access point broadcasting.
+
+    sudo airodump-ng -c TARGET_CHANNEL_NUM wlan0mon
+
+### 2) Offer the weaker method
